@@ -1,9 +1,11 @@
-Package: com.pookjw.standpad
-Name: StandPad
+Package: com.shalamand3r.standbynow
+Name: StandByNow
 Version: 1.0
 Architecture: iphoneos-arm64
-Description: Hello World!
-Maintainer: pookjw
-Author: pookjw
+Description: Toggle StandBy on iOS even when not charging
+Maintainer: pookjw/wrp1002/shalamand3r
+Author: pookjw/wrp1002/shalamand3r
 Section: Tweaks
 Depends: firmware (>= 17.0)
+Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/standbynow.png?raw=true
+SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/standbynow.json
