@@ -1,11 +1,11 @@
 Package: com.shalamand3r.standbynow
 Name: StandByNow
-Version: 1.1
+Version: 2.0
 Architecture: iphoneos-arm64
-Description: Toggle StandBy on iOS even when not charging
+Description: StandBy without a charger. Lock your iPhone and turn it sideways
 Maintainer: shalamand3r
 Author: shalamand3r
 Section: Tweaks
-Depends: firmware (>= 17.0), ellekit | mobilesubstrate (>= 0.9.5000), preferenceloader
+Depends: firmware (>= 17.0), ellekit | mobilesubstrate (>= 0.9.5000)
 Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/standbynow.png?raw=true
 SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/standbynow.json
