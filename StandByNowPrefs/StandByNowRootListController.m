@@ -7,6 +7,17 @@
 
 static UIImage *_cachedGithubIcon = nil;
 
+// The only iPhones with a Home Button that can run iOS 17 are the SE 2 and SE 3.
+// iPads always keep the Home Button options.
+static BOOL DeviceMayHaveHomeButton(void) {
+	struct utsname info;
+	if (uname(&info) != 0) return YES;
+
+	NSString *model = @(info.machine);
+	if (![model hasPrefix:@"iPhone"]) return YES;
+	return [@[@"iPhone12,8", @"iPhone14,6"] containsObject:model];
+}
+
 @implementation StandByNowRootListController
 
 - (NSArray *)specifiers {
@@ -23,6 +34,10 @@ static UIImage *_cachedGithubIcon = nil;
 					UIGraphicsEndImageContext();
 					[spec setProperty:blank forKey:@"iconImage"];
 				}
+			} else if ([[spec propertyForKey:@"id"] isEqualToString:@"SidewaysLock"]) {
+				NSUserDefaults *prefs = [[NSUserDefaults alloc] initWithSuiteName:BUNDLE];
+				id enabled = [prefs objectForKey:@"kEnabled"] ?: @YES;
+				[spec setProperty:@([enabled boolValue]) forKey:@"enabled"];
 			}
 		}
 	}
@@ -63,7 +78,6 @@ static UIImage *_cachedGithubIcon = nil;
 	[super loadView];
 	
 	UITableView *tableView = [self table];
-	tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
 	
 	UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.bounds.size.width, 180)];
 	
@@ -88,6 +102,13 @@ static UIImage *_cachedGithubIcon = nil;
 
 - (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
 	[super setPreferenceValue:value specifier:specifier];
+
+	// Sideways lock does nothing while the tweak is off, so gray it out but keep its setting.
+	if ([[specifier propertyForKey:@"key"] isEqualToString:@"kEnabled"]) {
+		PSSpecifier *sidewaysLock = [self specifierForID:@"SidewaysLock"];
+		[sidewaysLock setProperty:@([value boolValue]) forKey:@"enabled"];
+		[self reloadSpecifier:sidewaysLock];
+	}
 	
 	UIImpactFeedbackGenerator *haptic = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
 	[haptic impactOccurred];
@@ -197,6 +218,8 @@ static UIImage *_cachedGithubIcon = nil;
 		footerText = @"Home Button Triple Click will override Accessibility Shortcuts.";
 	} else if ([activation isEqualToString:@"holdHome"]) {
 		footerText = @"Home Button Hold will override Siri.";
+	} else if ([activation isEqualToString:@"none"]) {
+		footerText = @"No buttons will activate StandBy. You can still use Open on Sideways Lock.";
 	}
 
 	[groupSpecifier setProperty:footerText forKey:@"footerText"];
@@ -214,6 +237,12 @@ static UIImage *_cachedGithubIcon = nil;
 			}
 		}
 		
+		if (!DeviceMayHaveHomeButton()) {
+			[specs filterUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(PSSpecifier *spec, NSDictionary *bindings) {
+				return ![spec.name hasPrefix:@"Home Button"];
+			}]];
+		}
+
 		_specifiers = [specs copy];
 	}
 	return _specifiers;

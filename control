@@ -3,9 +3,9 @@ Name: StandByNow
 Version: 1.1
 Architecture: iphoneos-arm64
 Description: Toggle StandBy on iOS even when not charging
-Maintainer: pookjw/wrp1002/shalamand3r
-Author: pookjw/wrp1002/shalamand3r
+Maintainer: shalamand3r
+Author: shalamand3r
 Section: Tweaks
-Depends: firmware (>= 17.0), preferenceloader
+Depends: firmware (>= 17.0), ellekit | mobilesubstrate (>= 0.9.5000), preferenceloader
 Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/standbynow.png?raw=true
 SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/standbynow.json
