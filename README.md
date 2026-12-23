@@ -1,10 +1,12 @@
 # StandByNow 🕰️
-### Activate StandBy (even when your iPhone isn't charging) on iOS 17.
+### StandBy without a charger, on iOS 17.
 
-StandByNow lets you open StandBy at any time with a button shortcut, or automatically when you lock your iPhone sideways.
+- **Open:** lock your iPhone and turn it sideways
+- **Close:** turn it upright, swipe up or unlock it
 
-- **Buttons:** Lock Button (double click, triple click or hold), Volume Up + Down, or Home Button on supported iPhones
-- **Automatic:** opens when you lock your iPhone while it's sideways and not charging
+StandBy needs to be turned on in the Settings app.
+
+> **Updating from 1.x?** Button shortcuts and the settings page were removed in 2.0.
 
 ---
 
@@ -40,7 +42,7 @@ With [Theos](https://theos.dev) and its iOS 16.5 SDK installed, run `make packag
 ## Credits
 
 - [pookjw](https://github.com/pookjw) for [StandPad](https://github.com/pookjw/StandPad), which StandByNow is a fork of
-- [wrp1002](https://github.com/wrp1002) for the activation gestures from [FlashlightSettings](https://github.com/wrp1002/FlashlightSettings)
+- [wrp1002](https://github.com/wrp1002) for the button shortcuts in StandByNow 1.x, from [FlashlightSettings](https://github.com/wrp1002/FlashlightSettings)
 
 ---
 
