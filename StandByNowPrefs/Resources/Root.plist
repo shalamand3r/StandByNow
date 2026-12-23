@@ -56,6 +56,7 @@
 				<string>Home Button Double Click</string>
 				<string>Home Button Triple Click</string>
 				<string>Home Button Hold</string>
+				<string>None</string>
 			</array>
 			<key>validValues</key>
 			<array>
@@ -66,6 +67,7 @@
 				<string>doubleHome</string>
 				<string>tripleHome</string>
 				<string>holdHome</string>
+				<string>none</string>
 			</array>
 			<key>default</key>
 			<string>tripleLock</string>
@@ -73,6 +75,44 @@
 			<string>com.shalamand3r.standbynow</string>
 			<key>PostNotification</key>
 			<string>com.shalamand3r.standbynow/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Automatic</string>
+			<key>footerText</key>
+			<string>Opens StandBy when you lock your iPhone while it's sideways and not charging.</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>key</key>
+			<string>kSidewaysLock</string>
+			<key>id</key>
+			<string>SidewaysLock</string>
+			<key>label</key>
+			<string>Open on Sideways Lock</string>
+			<key>iconImageSystem</key>
+			<dict>
+				<key>name</key>
+				<string>iphone.landscape</string>
+			</dict>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.shalamand3r.standbynow</string>
+			<key>PostNotification</key>
+			<string>com.shalamand3r.standbynow/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Opens StandBy right now, even when your iPhone isn't charging.</string>
 		</dict>
 
 		<dict>
