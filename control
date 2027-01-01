@@ -1,11 +1,11 @@
 Package: com.shalamand3r.standbynow
 Name: StandByNow
-Version: 2.0
+Version: 2.0.1
 Architecture: iphoneos-arm64
-Description: StandBy without a charger. Lock your iPhone and turn it sideways
+Description: StandBy without a charger!
 Maintainer: shalamand3r
 Author: shalamand3r
 Section: Tweaks
 Depends: firmware (>= 17.0), ellekit | mobilesubstrate (>= 0.9.5000)
-Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/standbynow.png?raw=true
-SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/standbynow.json
+Icon: https://shalamand3r.github.io/icons/standbynow.png
+SileoDepiction: https://shalamand3r.github.io/depictions/standbynow.json

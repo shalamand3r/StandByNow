@@ -1,48 +1,61 @@
 # StandByNow 🕰️
-### StandBy without a charger, on iOS 17.
+### StandBy without a charger!
 
-- **Open:** lock your iPhone and turn it sideways
-- **Close:** turn it upright, swipe up or unlock it
-
-StandBy needs to be turned on in the Settings app.
-
-> **Updating from 1.x?** Button shortcuts and the settings page were removed in 2.0.
+StandByNow opens **StandBy** when you lock your iPhone and turn it sideways, no charger needed.
 
 ---
 
-<table align="center">
-  <tr>
-    <td align="center" valign="middle"><img src="StandByNowIcon.png" width="282"></td>
-    <td align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="StandBySSD.PNG">
-        <source media="(prefers-color-scheme: light)" srcset="StandBySSL.PNG">
-        <img src="StandBySSL.PNG" width="600" alt="StandByNow screenshot">
-      </picture>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="StandByNowIcon.webp" width="280" alt="StandByNow icon">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/float-dark.webp">
+    <img src="Screenshots/float-light.webp" width="48%" alt="Float clock in StandBy">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/solar-dark.webp">
+    <img src="Screenshots/solar-light.webp" width="48%" alt="Solar clock in StandBy">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/analog-dark.webp">
+    <img src="Screenshots/analog-light.webp" width="48%" alt="Analog clock in StandBy">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/calendar-dark.webp">
+    <img src="Screenshots/calendar-light.webp" width="48%" alt="Calendar widgets in StandBy">
+  </picture>
+</p>
+
+- Lock your iPhone and turn it sideways
 
 ---
 
 ## Compatibility
 
-StandByNow supports **rootless jailbreaks** and requires iOS 17.0 or later.
+Supports **rootless jailbreaks** on **iOS 17.0 or later** (`arm64` / `arm64e`). StandBy needs to be on in **Settings → StandBy**. In Low Power Mode, it only opens while charging.
 
-Download the latest version from **[Releases](https://github.com/shalamand3r/StandByNow/releases)** or **[Add my Sileo Repo](https://shalamand3r.github.io)**
+Download from **[Releases](https://github.com/shalamand3r/StandByNow/releases)** or **[Add my Sileo Repo](https://shalamand3r.github.io)**
 
 ---
 
-## Building
+## Build
 
-With [Theos](https://theos.dev) and its iOS 16.5 SDK installed, run `make package`.
+Needs [Theos](https://theos.dev) and an iOS 16.5 SDK.
+
+```sh
+gmake package
+```
 
 ---
 
 ## Credits
 
-- [pookjw](https://github.com/pookjw) for [StandPad](https://github.com/pookjw/StandPad), which StandByNow is a fork of
-- [wrp1002](https://github.com/wrp1002) for the button shortcuts in StandByNow 1.x, from [FlashlightSettings](https://github.com/wrp1002/FlashlightSettings)
+- A fork of pookjw's [StandPad](https://github.com/pookjw/StandPad).
 
 ---
 

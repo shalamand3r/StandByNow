@@ -15,6 +15,6 @@ StandByNow_LIBRARIES = substrate
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
-# Fix perms so SpringBoard can read the staged files.
+# fix perms so springboard can read the staged files
 before-package::
 	@chmod -R u=rwX,go=rX "$(THEOS_STAGING_DIR)"
