@@ -4,7 +4,7 @@
 - **Open:** lock your iPhone and turn it sideways
 - **Close:** turn it upright, swipe up or unlock it
 
-StandBy needs to be turned on in the Settings app.
+StandBy needs to be turned on in the Settings app. In Low Power Mode, it only opens while charging.
 
 > **Updating from 1.x?** Button shortcuts and the settings page were removed in 2.0.
 
@@ -12,12 +12,12 @@ StandBy needs to be turned on in the Settings app.
 
 <table align="center">
   <tr>
-    <td align="center" valign="middle"><img src="StandByNowIcon.png" width="282"></td>
+    <td align="center" valign="middle"><img src="StandByNowIcon.webp" width="282"></td>
     <td align="center" valign="middle">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="StandBySSD.PNG">
-        <source media="(prefers-color-scheme: light)" srcset="StandBySSL.PNG">
-        <img src="StandBySSL.PNG" width="600" alt="StandByNow screenshot">
+        <source media="(prefers-color-scheme: dark)" srcset="StandBySSD.webp">
+        <source media="(prefers-color-scheme: light)" srcset="StandBySSL.webp">
+        <img src="StandBySSL.webp" width="600" alt="StandByNow screenshot">
       </picture>
     </td>
   </tr>

@@ -2,8 +2,8 @@
 #import <objc/message.h>
 #import <substrate.h>
 
-// StandBy only triggers when charging + sideways while locked, so fake
-// charging just for StandBy's trigger check and let iOS handle the rest.
+// standby only triggers when charging + sideways while locked, so fake
+// charging just for standby's trigger check and let ios handle the rest
 
 typedef NS_ENUM(long long, AmbientState) {
 	AmbientStateNotSideways = 0,
@@ -12,7 +12,7 @@ typedef NS_ENUM(long long, AmbientState) {
 	AmbientStateSideways = 3,
 };
 
-// Ignore slight movement right after opening.
+// ignore slight movement right after opening
 static const NSTimeInterval kSettleTime = 3;
 
 static __weak id gTriggerManager = nil;
@@ -24,7 +24,8 @@ static void (*orig_updateAmbientState)(id, SEL, long long, BOOL, id);
 
 static BOOL custom_isDeviceBatteryCharging(id self, SEL _cmd) {
 	gTriggerManager = self;
-	return YES;
+	// save battery in low power mode, unless it's really charging
+	return !NSProcessInfo.processInfo.lowPowerModeEnabled || orig_isDeviceBatteryCharging(self, _cmd);
 }
 
 static BOOL IsReallyCharging(void) {
@@ -32,8 +33,8 @@ static BOOL IsReallyCharging(void) {
 	return manager && orig_isDeviceBatteryCharging(manager, NSSelectorFromString(@"_isDeviceBatteryCharging"));
 }
 
-// Promote sideways -> mounted once per tilt so it opens without a dock,
-// without fighting iOS if it closes StandBy later.
+// promote sideways -> mounted once per tilt so it opens without a dock,
+// without fighting ios if it closes standby later
 static void custom_updateAmbientState(id self, SEL _cmd, long long state, BOOL chargerJustConnected, id reason) {
 	NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
 
